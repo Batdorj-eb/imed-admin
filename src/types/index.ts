@@ -74,6 +74,36 @@ export interface Product {
   updated_at?: string;
 }
 
+export type StockOrigin = "DOMESTIC" | "IMPORTED";
+export type StockOrgType = "PHARMACY" | "SUPPLIER" | "FACTORY";
+
+export interface StockRow {
+  id: number;
+  product_id: number;
+  product_name: string;
+  brand: string;
+  batch_no: string;
+  barcode: string;
+  registration_no: string;
+  quantity: number;
+  unit_price: number;
+  origin: StockOrigin;
+  expiry_date: string | null;
+  manufacture_date: string | null;
+  branch_no: string;
+}
+
+export interface StockSubmission {
+  id: number;
+  balance_date: string;
+  idempotency_key: string;
+  remote_batch_id: number | null;
+  status: string;
+  row_total: number;
+  message: string;
+  created_at: string;
+}
+
 export type InquiryType = "product" | "service" | "contact";
 
 export interface ProductInquiry {
