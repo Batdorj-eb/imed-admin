@@ -162,7 +162,7 @@ export default function StockManager({ rows, products, submissions, orgType, pmd
                 <Input id="unit_price" name="unit_price" type="number" min="0" step="any" required defaultValue={editing?.unit_price ?? ""} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="barcode">Зураасан код</Label>
+                <Label htmlFor="barcode">Бар код</Label>
                 <Input id="barcode" name="barcode" required defaultValue={editing?.barcode ?? ""} />
               </div>
               <div className="space-y-2">
@@ -228,7 +228,7 @@ export default function StockManager({ rows, products, submissions, orgType, pmd
               <TableHead>Цуврал</TableHead>
               <TableHead className="text-right">Үлдэгдэл</TableHead>
               <TableHead className="text-right">Үнэ</TableHead>
-              <TableHead>Зураасан код</TableHead>
+              <TableHead>Бар код</TableHead>
               <TableHead>Бүртгэл</TableHead>
               <TableHead>Гарал</TableHead>
               {canEdit && <TableHead className="text-right">Үйлдэл</TableHead>}
