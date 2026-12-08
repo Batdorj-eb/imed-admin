@@ -38,7 +38,7 @@ export default async function StockPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Үлдэгдэл</h1>
         <p className="text-muted-foreground">
-          Барааны цуврал, үлдэгдэл, үнийг бүртгээд цахим санд илгээнэ ({rows.length} мөр)
+          Барааны үлдэгдэл, үнийг бүртгээд цахим санд илгээнэ ({rows.length} мөр)
         </p>
       </div>
 

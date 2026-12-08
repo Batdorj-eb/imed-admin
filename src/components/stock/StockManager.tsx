@@ -124,7 +124,7 @@ export default function StockManager({ rows, products, submissions, orgType, pmd
         <Card>
           <CardHeader>
             <CardTitle>{editing ? "Үлдэгдэл засах" : "Үлдэгдэл нэмэх"}</CardTitle>
-            <CardDescription>Каталогт байгаа бараагаа сонгоод цуврал бүрийг тусад нь оруулна.</CardDescription>
+            <CardDescription>Каталогт байгаа бараагаа сонгоод үлдэгдлийг оруулна. Цувралын дугаар заавал биш.</CardDescription>
           </CardHeader>
           <CardContent>
             <form key={`${formKey}-${editing?.id ?? "new"}`} action={onSubmit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -151,7 +151,7 @@ export default function StockManager({ rows, products, submissions, orgType, pmd
 
               <div className="space-y-2">
                 <Label htmlFor="batch_no">Цувралын дугаар</Label>
-                <Input id="batch_no" name="batch_no" required defaultValue={editing?.batch_no ?? ""} />
+                <Input id="batch_no" name="batch_no" defaultValue={editing?.batch_no ?? ""} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="quantity">Үлдэгдэл</Label>
@@ -249,7 +249,7 @@ export default function StockManager({ rows, products, submissions, orgType, pmd
                     <p className="font-medium text-sm">{row.product_name}</p>
                     {row.brand && <p className="text-xs text-muted-foreground">{row.brand}</p>}
                   </TableCell>
-                  <TableCell className="text-sm">{row.batch_no}</TableCell>
+                  <TableCell className="text-sm">{row.batch_no || "—"}</TableCell>
                   <TableCell className="text-right text-sm">{row.quantity}</TableCell>
                   <TableCell className="text-right text-sm">{row.unit_price}</TableCell>
                   <TableCell className="text-sm">{row.barcode}</TableCell>
